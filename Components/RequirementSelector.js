@@ -2,11 +2,17 @@
 import React, { useState } from 'react'
 import { QUICK_TRIAGE_TABS } from '../data/content'
 import { ArrowRight } from 'lucide-react'
+import { useRouter } from "next/navigation";
 
 const RequirementSelector = () => {
     const [activeTriageId, setActiveTriageId] = useState(QUICK_TRIAGE_TABS[0].id);
     const currentTab = QUICK_TRIAGE_TABS.find((t) => t.id === activeTriageId) || QUICK_TRIAGE_TABS[0];
     const CurrentTabIcon = currentTab.icon;
+    const router = useRouter()
+
+    const onNavigate = (path) => {
+        router.push(`/${path}`);
+    };
 
     return (
         <div className="border-b border-gray-200 bg-[#FFFBEB]/70 py-16 sm:py-20">
@@ -72,8 +78,8 @@ const RequirementSelector = () => {
 
                         <button
                             type="button"
-                            onClick={() => onBookService(currentTab.serviceValue)}
-                            className="inline-flex w-fit items-center gap-2 rounded-xl bg-gray-900 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-gray-800"
+                            onClick={() => onNavigate('contact')}
+                            className="inline-flex w-fit items-center gap-2 rounded-xl bg-gray-900 cursor-pointer px-5 py-2.5 text-xs font-bold text-white transition hover:bg-gray-800"
                         >
                             Request This Service
                             <ArrowRight className="h-3.5 w-3.5 text-yellow-400" />

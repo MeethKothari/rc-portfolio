@@ -1,7 +1,14 @@
 import { CheckCircle2, ArrowRight } from 'lucide-react'
+import { useRouter } from "next/navigation";
 
 function ServiceCard({ service, onBookService }) {
+    const router = useRouter();
+        
+    const onNavigate = (path) => {
+        router.push(`/${path}`);
+    };
     const Icon = service.icon;
+
     return (
         <div className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-200 hover:border-yellow-400 hover:shadow-md">
             <div>
@@ -54,6 +61,7 @@ function ServiceCard({ service, onBookService }) {
                 <button
                     type="button"
                     // onClick={() => onBookService(service.title)}
+                    onClick={() => onNavigate('contact')}
                     className="inline-flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl border border-gray-900 bg-white px-4 py-2.5 text-sm font-bold text-gray-900 transition hover:border-yellow-400 hover:bg-yellow-400"
                 >
                     Enquire / Book Service
