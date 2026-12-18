@@ -8,7 +8,7 @@ import { CORE_SERVICES } from '@/data/content';
 const CoreOfferings = () => {
     return (
         <section className="bg-white py-16 sm:py-20">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-360 px-5 lg:px-25">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <SectionHeading
                         eyebrow="Core Offerings"

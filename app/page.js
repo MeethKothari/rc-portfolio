@@ -19,7 +19,7 @@ const Home = () => {
             >
                 <div>
                     {/* Dual-Mode Availability Pill */}
-                    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-yellow-300 bg-[#FFFBEB] px-4 py-1.5 text-xs font-bold text-gray-900 shadow-2xs">
+                    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-yellow-300 bg-[#FFFBEB] px-5 py-1.5 text-[10px] sm:text-xs font-bold text-gray-900 shadow-2xs">
                         <span className="relative flex h-2.5 w-2.5">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>

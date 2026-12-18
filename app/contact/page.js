@@ -6,28 +6,60 @@ import SectionHeading from '@/Components/SectionHeading';
 function ContactPage({ preselectedService, preselectedPlan }) {
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
-    const [service, setService] = useState(
-        preselectedService || "Tally & BUSY Accounting Software"
-    );
-    const [planType, setPlanType] = useState(
-        preselectedPlan || "Independent (On-Demand)"
-    );
+    const [service, setService] = useState(preselectedService || "Tally & BUSY Accounting Software");
+    const [planType, setPlanType] = useState(preselectedPlan || "Independent (On-Demand)");
     const [deliveryMode, setDeliveryMode] = useState("Online Remote Support");
     const [details, setDetails] = useState("");
     const [submittedRef, setSubmittedRef] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
 
-    const handleSubmit = (e) => {
+    const emailAccessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setSubmitting(true);
         const refCode = `REQ-${Math.floor(1000 + Math.random() * 9000)}`;
-        setSubmittedRef(refCode);
-    };
 
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                    body: JSON.stringify({
+                    access_key: emailAccessKey,
+                    subject: `[${refCode}] ${service} — ${planType}`,
+                    from_name: name,
+                    reference_id: refCode,
+                    phone: phone,
+                    service: service,
+                    plan_type: planType,
+                    delivery_mode: deliveryMode,
+                    details: details,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                setSubmittedRef(refCode);
+            } else {
+                alert(result.message || "Could not send request. Please try WhatsApp or call.");
+            }
+        } catch (error) {
+            alert("Network error while sending request. Please try WhatsApp or call.");
+        } finally {
+            setSubmitting(false);
+        }
+    };
+    
     const whatsappSummary = encodeURIComponent(
         `Hello, I need assistance:\n• Name/Company: ${name || "New Inquiry"}\n• Service: ${service}\n• Plan: ${planType}\n• Mode: ${deliveryMode}\n• Details: ${details || "Please call back"}`
     );
 
     return (
-        <div className="bg-white py-14 sm:py-20">
+        <div className="bg-white py-14 sm:py-20"> 
             <div className="mx-auto max-w-360 px-5 lg:px-25">
                 <SectionHeading
                     eyebrow="Book Support or Sales Quote"
@@ -248,8 +280,12 @@ function ContactPage({ preselectedService, preselectedPlan }) {
                                     </div>
 
                                     <button
+                                        disabled={submitting}
                                         type="submit"
-                                        className="w-full rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-gray-900 shadow-2xs transition hover:bg-yellow-300"
+                                        className={`
+                                            ${submitting === true ? ' cursor-not-allowed' : ' cursor-pointer'}
+                                            "w-full rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-gray-900 shadow-2xs transition hover:bg-yellow-300"
+                                        `}
                                     >
                                         Submit Service / Sales Request
                                     </button>
@@ -287,11 +323,11 @@ function ContactPage({ preselectedService, preselectedPlan }) {
                                 </a>
 
                                 <a
-                                    href="tel:+918681018587"
+                                    href="tel:+919884182755"
                                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-900 bg-white px-4 py-3 text-sm font-extrabold text-gray-900 transition hover:bg-yellow-300 hover:border-yellow-300"
                                 >
                                     <PhoneCall className="h-4 w-4" />
-                                    Call Support: +91 86810 18587
+                                    Call Support: +91 98841 82755
                                 </a>
                             </div>
 

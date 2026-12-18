@@ -10,7 +10,7 @@ const RequirementSelector = () => {
 
     return (
         <div className="border-b border-gray-200 bg-[#FFFBEB]/70 py-16 sm:py-20">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-0">
+            <div className="mx-auto max-w-360 px-5 lg:px-25">
                 <div className="max-w-2xl">
                     <span className="inline-block rounded-md bg-yellow-300 px-3 py-1 text-xs font-extrabold tracking-wider text-gray-900 uppercase">
                         Quick Requirement Selector
