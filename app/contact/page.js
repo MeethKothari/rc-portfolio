@@ -287,7 +287,7 @@ function ContactPage({ preselectedService, preselectedPlan }) {
                                             "w-full rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-gray-900 shadow-2xs transition hover:bg-yellow-300"
                                         `}
                                     >
-                                        Submit Service / Sales Request
+                                        {submitting ? "Sending Request..." : "Submit Service / Sales Request"}
                                     </button>
                                 </form>
                             )}
@@ -313,7 +313,7 @@ function ContactPage({ preselectedService, preselectedPlan }) {
                             {/* Quick Action Buttons */}
                             <div className="mt-6 space-y-3">
                                 <a
-                                    href={`https://wa.me/?text=${whatsappSummary}`}
+                                    href={`https://wa.me/919884182755?text=${whatsappSummary}`}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-gray-800"
